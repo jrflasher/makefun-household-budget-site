@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HearthBudget · Household Budget Planner</title>
+<meta name="description" content="HearthBudget — a household budget planner that runs fully offline. Track income and spending, set category budgets, and see where the money goes.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5 2.5 11h2.6v10h5.4v-6.4h3v6.4h5.4V11h2.6L12 2.5Z"/></svg></span><span>Hearth<span class="brand-accent">Budget</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-nav="dashboard">Dashboard</a>
+    <a href="#/transactions" data-nav="transactions">Transactions</a>
+    <a href="#/budgets" data-nav="budgets">Budgets</a>
+    <a href="#/reports" data-nav="reports">Reports</a>
+  </nav>
+  <button class="btn btn-primary" id="addTxBtn" type="button">+ Add transaction</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="footer">
+  <span>HearthBudget — your household budget, kept on your own device. No account, no cloud, no ads.</span>
+  <span class="footer-links"><a href="#/reports">Export data</a> · <a href="#/budgets">Monthly budgets</a></span>
+</footer>
+<div id="modalRoot"></div>
+</body>
+</html>
