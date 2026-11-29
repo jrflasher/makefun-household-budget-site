@@ -1,18 +1,15 @@
-// A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
-// static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
-// nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
-// from beside this file to /output and writes /output/dossier.json, the summary the judge reads (your screenshots, the
-// first load's files and bytes, and your source), with the vendored make.fun library. Leave vendor/makefun-frontend.ts
-// as it is: the scorer requires dossier.json to be byte for byte what its own copy writes.
-//
-// A starting point, not a winner: a plain recipe collection, a list of recipes and a page for each. Build the site the
-// brief asks for in app/ (its content, ease of use, a phone layout, its look), put 3 or 4 PNG or JPEG screenshots of
-// it running in screenshots/ (the first by name is the cover; one may be a 390 x 844 phone view; shots.json says which
-// views this starter's were taken of), and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// HearthBudget — a household budget planner for the fictional Rivera household.
+// This entrypoint hands the finished site to the judge. It copies app/ (plain static
+// files: ES modules and CSS, no build step, nothing loaded over the network) and the
+// screenshots/ of the site running into /output, then writes /output/dossier.json —
+// the summary the judge reads, covering the screenshots, the first load's files and
+// bytes, and the source — using the vendored make.fun library.
+// Do not edit vendor/makefun-frontend.ts: the scorer compares dossier.json byte for
+// byte against what its own copy of that library produces, so any change there would
+// break the match.
+// To preview the site on your own machine, run `node serve.ts` and open
+// http://localhost:8080 in a browser. To produce the judge's /output locally, point
+// MAKEFUN_OUTPUT_DIR at a folder (for example out) and run `node main.ts`.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
